@@ -1,9 +1,9 @@
 'use client'
 
-import PaginatedTable, { ColumnType } from '@/components/Table'
+import PaginatedTable, { ColumnType } from '@/components/ui/Table'
 import { useDebounce } from '@/hooks/useDebounce'
 import { useProducts } from '@/hooks/useProducts'
-import { Product } from '@/types/product'
+import { ProductType } from '@/types/product'
 import { useState } from 'react'
 
 export default function ProductTable() {
@@ -14,16 +14,15 @@ export default function ProductTable() {
     debouncedSearch,
     page
   )
-  console.log('products', products)
 
-  const columns: ColumnType<Product>[] = [
+  const columns: ColumnType<ProductType>[] = [
     { key: 'name', header: 'Product Name' },
     { key: 'link', header: 'Link' },
     { key: 'image_url', header: 'Image' }
   ] as const
 
   return (
-    <PaginatedTable<Product>
+    <PaginatedTable<ProductType>
       data={products}
       columns={columns}
       itemsPerPage={3}

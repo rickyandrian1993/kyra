@@ -13,14 +13,14 @@ export default function Pagination({
 }: PaginationProps) {
   return (
     totalPages > 1 && (
-      <div className="flex justify-center gap-4 w-full mt-3 px-4">
+      <div className="flex justify-center items-center gap-4 w-full mt-3 px-4">
         <button
           onClick={handlePrev}
           disabled={page === 0}
           className={`text-sm px-4 py-1 rounded-lg transition ${
             page === 0
               ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-white text-gray-600 hover:bg-gray-200 cursor-pointer'
           }`}
         >
           ◀ Prev
@@ -34,7 +34,7 @@ export default function Pagination({
           className={`text-sm px-4 py-1 rounded-lg transition ${
             page + 1 >= totalPages
               ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-white text-gray-600 hover:bg-gray-200 cursor-pointer'
           }`}
         >
           Next ▶

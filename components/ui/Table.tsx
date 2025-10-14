@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import Pagination from './Pagination'
 
 export type ColumnType<T> = {
   key: keyof T
@@ -23,9 +24,6 @@ export default function PaginatedTable<T extends { id: string | number }>({
   const totalPages = Math.ceil(data.length / itemsPerPage)
   const startIndex = page * itemsPerPage
   const currentData = data.slice(startIndex, startIndex + itemsPerPage)
-
-  const handlePrev = () => setPage((p) => Math.max(p - 1, 0))
-  const handleNext = () => setPage((p) => Math.min(p + 1, totalPages - 1))
 
   return (
     <div className="w-full overflow-x-auto">
@@ -72,26 +70,13 @@ export default function PaginatedTable<T extends { id: string | number }>({
         </tbody>
       </table>
 
-      <div className="flex items-center justify-between mt-4">
-        <button
-          onClick={handlePrev}
-          disabled={page === 0}
-          className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-        >
-          Prev
-        </button>
-
-        <span className="text-sm text-gray-600">
-          Page {page + 1} of {totalPages}
-        </span>
-
-        <button
-          onClick={handleNext}
-          disabled={page === totalPages - 1}
-          className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-        >
-          Next
-        </button>
+      <div className="my-4">
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          handleNext={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
+          handlePrev={() => setPage((p) => Math.max(p - 1, 0))}
+        />
       </div>
     </div>
   )

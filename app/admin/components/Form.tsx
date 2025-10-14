@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 
 export default function FormProduct() {
@@ -62,7 +63,7 @@ export default function FormProduct() {
   return (
     <form
       onSubmit={handleAddProduct}
-      className="bg-white rounded-xl shadow p-4 w-full max-w-md mt-6 flex flex-col gap-3"
+      className="bg-white rounded-xl shadow p-4 w-full max-w-md flex flex-col gap-3"
     >
       <h2 className="text-lg font-semibold text-gray-700">Add New Product</h2>
 
@@ -104,6 +105,12 @@ export default function FormProduct() {
       >
         {loading ? 'Saving...' : 'Add Product'}
       </button>
+      <Link
+        className="bg-gray-200 hover:bg-gray-300  text-gray-800 px-4 py-2 rounded-md transition disabled:opacity-50 cursor-pointer"
+        href="/"
+      >
+        Back
+      </Link>
     </form>
   )
 }

@@ -1,12 +1,12 @@
 import { supabaseBrowser } from "@/libs/supabase";
-import { Product } from "@/types/product";
+import { ProductType } from "@/types/product";
 import { useCallback, useEffect, useState } from "react";
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 4;
 
 export function useProducts(search: string, page: number) {
   const supabase = supabaseBrowser();
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<ProductType[]>([]);
   const [loading, setLoading] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
 
@@ -45,9 +45,7 @@ export function useProducts(search: string, page: number) {
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'products' },
-        (payload) => {
-          loadProducts();
-        }
+        () => loadProducts()
       )
       .subscribe()
 
