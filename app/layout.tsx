@@ -60,7 +60,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${fontSans.variable} ${fontMono.variable} antialiased`}>
         <div
-          className="h-[100dvh] flex items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed p-4"
+          className="min-h-[100dvh] flex items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed p-4"
           style={{
             backgroundImage: `url(${Background.src})`,
             backgroundColor: 'rgba(255, 255, 255, 0.3)',
