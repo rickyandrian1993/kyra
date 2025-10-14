@@ -2,7 +2,7 @@ import { supabaseBrowser } from "@/libs/supabase";
 import { ProductType } from "@/types/product";
 import { useCallback, useEffect, useState } from "react";
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 10;
 
 export function useProducts(search: string, page: number) {
   const supabase = supabaseBrowser();
