@@ -15,7 +15,7 @@ export function useProducts(search: string, page: number) {
       setLoading(true);
       const from = page * ITEMS_PER_PAGE;
       const to = from + ITEMS_PER_PAGE - 1;
-      
+
       let query = supabase
         .from("products")
         .select("*", { count: "exact" })
@@ -27,9 +27,8 @@ export function useProducts(search: string, page: number) {
       }
 
       const { data, count, error } = await query;
-      
-      if (error) throw error;
 
+      if (error) throw error;
       setProducts(data || []);
       setTotalCount(count || 0);
     } catch (err) {
@@ -39,24 +38,53 @@ export function useProducts(search: string, page: number) {
     }
   }, [page, search, supabase]);
 
-  useEffect(() => {
-    const channel = supabase
-      .channel('products')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'products' },
-        () => loadProducts()
-      )
-      .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
-  }, [supabase, loadProducts])
-
+  // Load data when search/page changes
   useEffect(() => {
     loadProducts();
-  }, [page, search, loadProducts]);
+  }, [loadProducts]);
+
+  // Listen for realtime changes
+  useEffect(() => {
+    const channel = supabase
+      .channel("products-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "products" },
+        (payload) => {
+          console.log("Realtime event:", payload.eventType);
+
+          // Optimistically update local list
+          if (payload.eventType === "INSERT") {
+            setProducts((prev) => [payload.new as ProductType, ...prev]);
+          } else if (payload.eventType === "UPDATE") {
+            setProducts((prev) =>
+              prev.map((p) =>
+                p.id === payload.new.id ? (payload.new as ProductType) : p
+              )
+            );
+          } else if (payload.eventType === "DELETE") {
+            setProducts((prev) => prev.filter((p) => p.id !== payload.old.id));
+          }
+
+          // Reload from server to keep pagination & counts consistent
+          loadProducts();
+        }
+      )
+      .subscribe((status) => {
+        console.log("Channel status:", status);
+      });
+
+    // Optional: revalidate if network reconnects or app resumes
+    const visibilityHandler = () => {
+      if (document.visibilityState === "visible") loadProducts();
+    };
+    window.addEventListener("visibilitychange", visibilityHandler);
+
+    return () => {
+      window.removeEventListener("visibilitychange", visibilityHandler);
+      supabase.removeChannel(channel);
+    };
+  }, [supabase, loadProducts]);
 
   return { products, loading, totalCount, ITEMS_PER_PAGE };
 }
